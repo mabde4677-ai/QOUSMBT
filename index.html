@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أهداف التنمية المستدامة التي يخدمها المشروع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e2a22;
+    --bg-2: #123328;
+    --panel: #163b2f;
+    --panel-light: #1b4638;
+    --gold: #d4a94b;
+    --cream: #f2ead9;
+    --muted: #9db8ac;
+    --line: rgba(242,234,217,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(1200px 600px at 80% -10%, #163d30 0%, var(--bg) 55%) fixed;
+    color: var(--cream);
+    font-family: 'IBM Plex Sans Arabic','Tajawal',sans-serif;
+    min-height:100vh;
+    padding: 40px 18px 80px;
+  }
+  .wrap{max-width: 980px; margin: 0 auto;}
+
+  header{
+    text-align:center;
+    margin-bottom: 38px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Tajawal',sans-serif;
+    letter-spacing:.04em;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight:700;
+    margin-bottom: 10px;
+    display:inline-block;
+    border:1px solid rgba(212,169,75,0.4);
+    padding: 5px 16px;
+    border-radius: 999px;
+  }
+  h1{
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    font-size: clamp(28px, 4.2vw, 44px);
+    margin: 8px 0 6px;
+    line-height:1.25;
+  }
+  .subtitle{
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height:1.7;
+  }
+
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    margin: 30px 0 8px;
+    flex-wrap: wrap;
+  }
+  .stat{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 20px;
+    text-align:center;
+    min-width: 108px;
+  }
+  .stat b{ display:block; font-size: 24px; color: var(--gold); font-family:'Tajawal'; }
+  .stat span{ font-size: 12.5px; color: var(--muted); }
+
+  .hint{
+    text-align:center;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 22px 0 20px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow:hidden;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    border-top: 4px solid var(--card-color, var(--gold));
+    display:flex;
+    flex-direction:column;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -14px rgba(0,0,0,0.55);
+    background: var(--panel-light);
+  }
+  .card.open{
+    background: var(--panel-light);
+    box-shadow: 0 14px 30px -14px rgba(0,0,0,0.55);
+  }
+
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+  .badge{
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--card-color);
+    color: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Tajawal';
+    font-weight:900;
+    font-size: 22px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25);
+  }
+  .card-title-wrap{ flex:1; min-width:0; }
+  .goal-no{
+    font-size: 11.5px;
+    color: var(--card-color);
+    font-weight:700;
+    letter-spacing:.03em;
+  }
+  .goal-name{
+    font-family:'Tajawal';
+    font-weight:700;
+    font-size: 17px;
+    color: var(--cream);
+    line-height:1.35;
+  }
+  .chevron{
+    flex: 0 0 auto;
+    width: 26px; height:26px;
+    border-radius:50%;
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .22s ease;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card.open .chevron{ transform: rotate(180deg); background: var(--card-color); color:#fff; border-color: transparent;}
+
+  .card-body{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .28s ease;
+  }
+  .card-body-inner{
+    padding: 0 18px 18px 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.85;
+    border-top: 1px dashed var(--line);
+    margin: 0 18px;
+    padding-top: 14px;
+  }
+  .label{
+    display:inline-block;
+    font-size:11.5px;
+    color: var(--card-color);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 46px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  footer b{ color: var(--gold); }
+
+  @media (max-width:480px){
+    .card-top{padding:14px;}
+    .badge{width:44px;height:44px;font-size:18px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">المبادرة الوطنية للمشروعات الخضراء الذكية</span>
+    <h1>أهداف التنمية المستدامة<br>التي يخدمها المشروع</h1>
+    <p class="subtitle">تسعة أهداف من أهداف الأمم المتحدة للتنمية المستدامة يرتبط بها مشروع إدارة وتدوير المخلفات بشكل مباشر، عبر آليات ربط عملية تحوّل النفايات إلى قيمة بيئية واقتصادية واجتماعية.</p>
+
+    <div class="stats">
+      <div class="stat"><b>9</b><span>أهداف مرتبطة</span></div>
+      <div class="stat"><b>17</b><span>إجمالي أهداف الأمم المتحدة</span></div>
+      <div class="stat"><b>3</b><span>محاور: بيئي، اقتصادي، اجتماعي</span></div>
+    </div>
+  </header>
+
+  <p class="hint">اضغط على أي هدف لعرض آلية الربط بالمشروع ↓</p>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>تم إعداد هذا العرض التفاعلي بناءً على بيانات المشروع · <b>أهداف التنمية المستدامة SDGs</b></footer>
+</div>
+
+<script>
+const goals = [
+  {
+    no: 3,
+    color: "#E5243B",
+    name: "الصحة الجيدة والرفاه",
+    mechanism: "تقليل المقالب العشوائية وحرق المخلفات يحد من انبعاث الغازات السامة والروائح الكريهة، مما يحمي المجتمعات المحيطة من الأمراض الصدرية والأيونية، ويمنع تلوث المياه الجوفية."
+  },
+  {
+    no: 6,
+    color: "#26BDE2",
+    name: "المياه النظيفة والنظافة الصحية",
+    mechanism: "المعالجة البيولوجية تمنع تكوّن وتسرّب \"عصارة المخلفات\" (Leachate) إلى مجاري المياه العامة أو الخزانات الجوفية، مما يحافظ على نظافة الموارد المائية."
+  },
+  {
+    no: 7,
+    color: "#FCC30B",
+    name: "طاقة نظيفة وأسعار معقولة",
+    mechanism: "إنتاج الوقود البديل (RDF) المستخدم في مصانع الأسمنت، كمصدر طاقة بديل عن الوقود الأحفوري التقليدي."
+  },
+  {
+    no: 8,
+    color: "#A21942",
+    name: "العمل اللائق ونمو الاقتصاد",
+    mechanism: "يساهم المشروع في خلق فرص عمل جديدة ومستدامة (وظائف خضراء) في مجالات التشغيل والفرز واللوجستيات، إلى جانب تحويل إدارة المخلفات إلى قطاع اقتصادي جاذب للاستثمار."
+  },
+  {
+    no: 9,
+    color: "#FD6925",
+    name: "الصناعة والابتكار والهياكل الأساسية",
+    mechanism: "يمثّل المشروع تطبيقاً تكنولوجياً حديثاً وابتكاراً في البنية التحتية لإدارة المخلفات، ويدعم الصناعات المحلية عبر تزويدها بمواد خام معاد تدويرها ووقود بديل."
+  },
+  {
+    no: 11,
+    color: "#FD9D24",
+    name: "مدن ومجتمعات محلية مستدامة",
+    mechanism: "يعزز كفاءة إدارة الخدمات البلدية والتخلص الآمن من المخلفات، مما يقلل من الأثر البيئي السلبي ويجعل البيئة السكنية أنظف وأكثر استدامة وأماناً للسكان."
+  },
+  {
+    no: 12,
+    color: "#BF8B2E",
+    name: "الاستهلاك والإنتاج المسؤولان",
+    mechanism: "يقع هذا المشروع في قلب الاقتصاد الدائري، حيث يرسّخ مبدأ تقليل الهدر وإعادة تدوير المواد (بلاستيك، ورق، معادن)، وتحويل المخلفات العضوية إلى سماد طبيعي (Compost) يعود للتربة."
+  },
+  {
+    no: 13,
+    color: "#3F7E44",
+    name: "العمل المناخي",
+    mechanism: "يقلل المشروع بشكل كبير من انبعاثات غازات الميثان وثاني أكسيد الكربون الناتجة عن دفن النفايات التقليدية، التي كانت ستنتج عن مكبات التخزين المكشوفة، مما يساهم في مكافحة التغير المناخي."
+  },
+  {
+    no: 15,
+    color: "#56C02B",
+    name: "الحياة في البر",
+    mechanism: "إنتاج السماد العضوي عالي الجودة من المعالجة البيولوجية يساهم في تحسين خصوبة التربة الزراعية، وتقليل الاعتماد على الأسمدة الكيميائية الضارة بالنظام البيئي البري."
+  }
+];
+
+const grid = document.getElementById('grid');
+
+goals.forEach((g, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.setProperty('--card-color', g.color);
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="badge">${g.no}</div>
+      <div class="card-title-wrap">
+        <div class="goal-no">الهدف رقم ${g.no}</div>
+        <div class="goal-name">${g.name}</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <span class="label">آلية الربط بالمشروع</span><br>
+        ${g.mechanism}
+      </div>
+    </div>
+  `;
+
+  const body = card.querySelector('.card-body');
+  const inner = card.querySelector('.card-body-inner');
+
+  card.addEventListener('click', () => {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.card.open').forEach(c => {
+      if (c !== card) {
+        c.classList.remove('open');
+        c.querySelector('.card-body').style.maxHeight = null;
+      }
+    });
+    if (isOpen) {
+      card.classList.remove('open');
+      body.style.maxHeight = null;
+    } else {
+      card.classList.add('open');
+      body.style.maxHeight = inner.scrollHeight + 40 + 'px';
+    }
+  });
+
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
